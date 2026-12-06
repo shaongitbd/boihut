@@ -93,8 +93,8 @@ def view_order(request, order_id):
       if request.user.is_authenticated:
 
           print(order_id)
-          order_items_list = order_list.objects.all().filter(order_id=order_id)
-          invoice_details = invoice.objects.all().filter(order_id=order_id)
+          order_items_list = order_list.objects.all().filter(order_id=order_id, order_id__client=request.user)
+          invoice_details = invoice.objects.all().filter(order_id=order_id, order_id__client=request.user)
 
 
 
@@ -112,7 +112,7 @@ def view_order(request, order_id):
 @login_required(login_url="/login")
 def view_invoice(request, invoice_id):
      if request.user.is_authenticated:
-         invoice_dat = invoice.objects.get(invoice_id=invoice_id)
+         invoice_dat = get_object_or_404(invoice, invoice_id=invoice_id, order_id__client=request.user)
 
          context = {
 
